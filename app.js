@@ -13,6 +13,7 @@
     loginForm: $('#login-form'),
     loginError: $('#login-error'),
     home: $('#home'),
+    theory: $('#theory'),
     quiz: $('#quiz'),
     results: $('#results'),
     error: $('#error'),
@@ -37,6 +38,8 @@
   let bank = [];
   let bankByKey = new Map();
   let topics = [];
+  let pendingTopic = null;
+  let theoryCache = window.TOPIC_THEORY || null;
   let session = null;
   let reviewFilter = false;
   let currentUser = null;
@@ -285,7 +288,7 @@
       foot.append(count, arrow);
 
       card.append(head, title, foot);
-      card.addEventListener('click', () => startTopicQuiz(topic));
+      card.addEventListener('click', () => openTopicTheory(topic));
       els.topicsGrid.append(card);
     });
   }
@@ -347,6 +350,7 @@
     authToken = null;
     els.login.hidden = false;
     els.home.hidden = true;
+    els.theory.hidden = true;
     els.quiz.hidden = true;
     els.results.hidden = true;
     $('#user-greeting').hidden = true;
@@ -410,6 +414,8 @@
     event.preventDefault();
     if (!currentUser) return;
     stopExamTimer();
+    pendingTopic = null;
+    els.theory.hidden = true;
     els.quiz.hidden = true;
     els.results.hidden = true;
     els.home.hidden = false;
@@ -703,6 +709,7 @@
       topicHeading,
     };
     els.home.hidden = true;
+    els.theory.hidden = true;
     els.results.hidden = true;
     els.quiz.hidden = false;
     $('#quiz-kind').textContent = kindLabel;
@@ -712,6 +719,64 @@
     if (mode === 'exam') startExamTimer();
     window.scrollTo(0, 0);
   }
+
+  async function getTheoryEntry(topicId) {
+    if (!theoryCache) {
+      try {
+        const res = await fetch('./theory.json');
+        if (res.ok) theoryCache = await res.json();
+      } catch (_) { /* Dùng fallback nếu không nạp được theory.json */ }
+    }
+    if (!theoryCache) return null;
+    return theoryCache[String(topicId)] || theoryCache[Number(topicId)] || null;
+  }
+
+  async function openTopicTheory(topic) {
+    if (!topic?.questions?.length) return;
+    const entry = await getTheoryEntry(topic.topicId);
+    if (!entry || !entry.html) {
+      startTopicQuiz(topic);
+      return;
+    }
+
+    pendingTopic = topic;
+    $('#theory-topic-title').textContent = topic.topicTitle;
+    $('#theory-file-caption').innerHTML = `Tài liệu trích từ file Word <b>${entry.fileName}</b>. Hãy lướt qua lý thuyết bên dưới, sau đó bấm <b>“Tôi đã đọc xong lý thuyết”</b> để bắt đầu làm bài.`;
+
+    const downloadLink = $('#theory-download-link');
+    if (entry.docPath) {
+      downloadLink.href = entry.docPath;
+      downloadLink.setAttribute('download', entry.fileName || '');
+      downloadLink.hidden = false;
+    } else {
+      downloadLink.hidden = true;
+    }
+
+    $('#theory-content').innerHTML = entry.html;
+    $('#theory-question-hint').textContent = `${topic.questions.length} câu hỏi trắc nghiệm (${topic.topicTitle}) đã sẵn sàng`;
+
+    els.home.hidden = true;
+    els.quiz.hidden = true;
+    els.results.hidden = true;
+    els.theory.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  $('#theory-back-home').addEventListener('click', () => {
+    pendingTopic = null;
+    els.theory.hidden = true;
+    els.home.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  $('#theory-confirm-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!pendingTopic) return;
+    const chosen = pendingTopic;
+    pendingTopic = null;
+    els.theory.hidden = true;
+    startTopicQuiz(chosen);
+  });
 
   function startTopicQuiz(topic) {
     if (!topic?.questions?.length) return;
@@ -1022,6 +1087,8 @@
 
   $('#back-home').addEventListener('click', () => {
     stopExamTimer();
+    pendingTopic = null;
+    els.theory.hidden = true;
     els.quiz.hidden = true;
     els.results.hidden = true;
     els.home.hidden = false;

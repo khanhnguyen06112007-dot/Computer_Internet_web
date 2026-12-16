@@ -1374,6 +1374,224 @@ footer a:hover {
   text-decoration: underline;
 }
 
+/* Theory Review View */
+.theory-view {
+  padding: 26px 0 60px;
+}
+
+.theory-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.theory-download-link {
+  text-decoration: none;
+}
+
+.theory-reminder-banner {
+  margin: 20px 0 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  border: 1px solid #d6cffc;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.theory-reminder-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+}
+
+.theory-reminder-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theory-reminder-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  color: #27225a;
+  margin-bottom: 3px;
+}
+
+.theory-reminder-banner p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.theory-paper {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 30px 34px;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+.theory-paper .theory-h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ece9fe;
+}
+
+.theory-paper .theory-h2 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 26px 0 10px;
+}
+
+.theory-paper .theory-h3 {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 18px 0 8px;
+}
+
+.theory-paper p {
+  margin: 0 0 12px;
+}
+
+.theory-paper ul,
+.theory-paper ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.theory-paper li {
+  margin-bottom: 7px;
+}
+
+.theory-paper li strong,
+.theory-paper p strong {
+  color: var(--ink);
+}
+
+.theory-callout {
+  margin: 14px 0 16px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #f8f7ff;
+  border-left: 3.5px solid var(--primary);
+  color: var(--ink-soft);
+}
+
+.theory-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.theory-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.theory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.theory-table th {
+  background: #f3f1ff;
+  color: #2d2761;
+  font-weight: 700;
+  padding: 11px 13px;
+  border-bottom: 1px solid #dfd8ff;
+}
+
+.theory-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.theory-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.theory-table tbody tr:nth-child(even) {
+  background: #fafbfe;
+}
+
+.theory-confirm-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 25;
+  margin-top: 22px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 14px 36px rgba(34, 30, 82, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.theory-confirm-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.theory-confirm-copy span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.theory-submit-btn {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #168a5e 0%, #22b07d 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(22, 138, 94, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.theory-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(22, 138, 94, 0.35);
+}
+
 /* Quiz View */
 .quiz-view {
   padding: 26px 0 56px;
@@ -2476,9 +2694,21 @@ dialog p {
     flex-direction: column;
     align-items: flex-start;
   }
-  .quiz-head {
+  .quiz-head,
+  .theory-head {
     grid-template-columns: auto 1fr auto;
     gap: 8px;
+  }
+  .theory-paper {
+    padding: 20px 18px;
+  }
+  .theory-confirm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px;
+  }
+  .theory-submit-btn {
+    justify-content: center;
   }
   .text-button span {
     display: none;

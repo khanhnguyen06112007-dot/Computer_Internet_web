@@ -299,6 +299,52 @@
       <footer>HỌC TẬP TẬP TRUNG <span>·</span> TIẾN BỘ MỖI NGÀY <span>·</span> <a href="mailto:khanhnguyen06112007@gmail.com">GÓP Ý QUA EMAIL</a></footer>
     </section>
 
+    <!-- Theory Review View (Word Doc Knowledge Reminder) -->
+    <section id="theory" class="theory-view" hidden>
+      <div class="theory-head">
+        <button class="text-button" id="theory-back-home" type="button">← <span>Trang chủ</span></button>
+        <div class="quiz-title">
+          <span class="eyebrow">NHẮC NHỞ KIẾN THỨC TRƯỚC KHI LÀM BÀI</span>
+          <h1 id="theory-topic-title">Chuyên đề ôn tập</h1>
+        </div>
+        <a id="theory-download-link" class="icon-pill-button theory-download-link" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Tải file Word (.docx)</span>
+        </a>
+      </div>
+
+      <div class="theory-reminder-banner">
+        <span class="theory-reminder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </span>
+        <div>
+          <strong>Hãy lướt qua lý thuyết trước khi làm bài</strong>
+          <p id="theory-file-caption">Nội dung tổng hợp từ tài liệu Word của chuyên đề. Sau khi xem xong, nhấn nút <b>“Tôi đã đọc xong lý thuyết”</b> ở cuối trang để bắt đầu bộ câu hỏi trắc nghiệm.</p>
+        </div>
+      </div>
+
+      <article id="theory-content" class="theory-paper"></article>
+
+      <form id="theory-confirm-form" class="theory-confirm-bar">
+        <div class="theory-confirm-copy">
+          <strong>Sẵn sàng luyện tập?</strong>
+          <span id="theory-question-hint">50 câu hỏi trắc nghiệm đang chờ bạn</span>
+        </div>
+        <button id="theory-submit-btn" class="theory-submit-btn" type="submit">
+          Tôi đã đọc xong lý thuyết <span>→</span>
+        </button>
+      </form>
+    </section>
+
     <!-- Quiz View -->
     <section id="quiz" class="quiz-view" hidden>
       <div class="quiz-head">
@@ -432,6 +478,7 @@
   </dialog>
 
   <script src="bank-data.js"></script>
+  <script src="theory-data.js"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js"></script>
 </body>
