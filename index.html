@@ -106,15 +106,15 @@
             GÓC HỌC TẬP CỦA BẠN
           </span>
           <h1>Học vững kiến thức.<br><span>Tự tin vào phòng thi.</span></h1>
-          <p>Luyện tập theo nhịp độ của bạn với ngân hàng câu hỏi Mạng máy tính. Chấm điểm tức thì và xem giải thích chi tiết từng câu.</p>
+          <p>Luyện tập theo 10 chuyên đề Mạng máy tính, tự động lưu lại các câu bạn thường sai và thử sức với đề thi cuối kì 80 câu chấm thang điểm 10.</p>
           <div class="hero-highlights">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-              Đáp án &amp; giải thích rõ ràng
+              10 chuyên đề · Phản hồi tức thì
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-              Đếm ngược 60 phút chuẩn thi thử
+              Thi cuối kì 80 câu · 1h30p · Hệ 10
             </span>
           </div>
         </div>
@@ -135,28 +135,16 @@
       <div class="content-section">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">CHỌN CÁCH HỌC</span>
-            <h2>Bắt đầu luyện tập</h2>
+            <span class="eyebrow">CHẾ ĐỘ CHÍNH</span>
+            <h2>Thi thử, Ôn câu sai &amp; Lịch sử</h2>
           </div>
           <span id="bank-count" class="bank-count">Đang tải ngân hàng câu hỏi…</span>
         </div>
 
         <div id="error" class="error" role="alert" hidden></div>
 
+        <!-- 3 Primary Feature Cards -->
         <div id="mode-cards" class="mode-grid" hidden>
-          <button class="mode-card mode-violet" id="full-mode" type="button">
-            <span class="mode-icon violet" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                <path d="M8 7h8M8 11h6"></path>
-              </svg>
-            </span>
-            <span class="mode-tag">HỌC THEO CHỦ ĐỀ</span>
-            <strong>Ôn tập toàn bộ</strong>
-            <span class="mode-description">Đi qua toàn bộ ngân hàng để củng cố kiến thức từng phần và xem lại đáp án sau khi nộp.</span>
-            <span class="mode-bottom"><b><span id="full-count">500</span> câu hỏi</b><span class="arrow">→</span></span>
-          </button>
-
           <button class="mode-card mode-orange" id="exam-mode" type="button">
             <span class="mode-icon orange" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -164,25 +152,64 @@
                 <path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"></path>
               </svg>
             </span>
-            <span class="mode-tag">MÔ PHỎNG PHÒNG THI</span>
-            <strong>Thi thử ngẫu nhiên</strong>
-            <span class="mode-description">Đề thi mới gồm 70 câu được chọn ngẫu nhiên với đồng hồ đếm ngược 60 phút.</span>
-            <span class="mode-bottom"><b>70 câu · 60 phút</b><span class="arrow">→</span></span>
+            <span class="mode-tag">MÔ PHỎNG THI CUỐI KÌ</span>
+            <strong>Luyện đề thi cuối kì</strong>
+            <span class="mode-description">80 câu hỏi ngẫu nhiên từ 10 chủ đề, đếm ngược 1 giờ 30 phút. Chỉ hiện đáp án và quy đổi điểm hệ 10 sau khi nộp bài.</span>
+            <span class="mode-bottom"><b>80 câu · 1h30p · Thang 10</b><span class="arrow">→</span></span>
           </button>
 
-          <button class="mode-card mode-green" id="instant-mode" type="button">
-            <span class="mode-icon green" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <path d="m9 11 3 3L22 4"></path>
-              </svg>
-            </span>
-            <span class="mode-tag">PHẢN HỒI NGAY LẬP TỨC</span>
-            <strong id="instant-title">Luyện tập 500 câu</strong>
-            <span class="mode-description">Xem đáp án đúng và lời giải thích ngay sau khi chọn. Mỗi câu chỉ chọn một lần.</span>
-            <span class="mode-bottom"><b><span id="instant-count">500</span> câu · có giải thích</b><span class="arrow">→</span></span>
+          <div class="mode-card mode-rose" id="mistakes-card">
+            <div class="card-top-row">
+              <span class="mode-icon rose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 9v4"></path>
+                  <path d="M12 17h.01"></path>
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+                </svg>
+              </span>
+              <span id="mistakes-badge" class="status-pill neutral">0 câu</span>
+            </div>
+            <span class="mode-tag">ÔN TẬP TRỌNG TÂM</span>
+            <strong>Những câu hỏi bạn thường sai</strong>
+            <span class="mode-description" id="mistakes-description">Các câu bạn chọn sai sẽ được tự động lưu lại tại đây để luyện lại kèm giải thích chi tiết.</span>
+            <div class="mode-card-actions">
+              <button id="mistakes-mode" class="card-action-btn primary" type="button">Luyện lại <span>→</span></button>
+              <button id="clear-mistakes" class="card-action-btn ghost" type="button" hidden>Xóa hết</button>
+            </div>
+          </div>
+
+          <button class="mode-card mode-indigo" id="history-mode" type="button">
+            <div class="card-top-row">
+              <span class="mode-icon violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M12 7v5l4 2"></path>
+                </svg>
+              </span>
+              <span id="history-badge" class="status-pill">0 bài thi</span>
+            </div>
+            <span class="mode-tag">THEO DÕI TIẾN ĐỘ</span>
+            <strong>Lịch sử luyện đề thi</strong>
+            <span class="mode-description" id="history-description">Xem danh sách các bài luyện đề thi cuối kì bạn đã làm cùng số câu đúng và điểm hệ 10.</span>
+            <span class="mode-bottom"><b id="history-summary-label">Xem danh sách bài đã luyện</b><span class="arrow">→</span></span>
           </button>
         </div>
+
+        <!-- 10 Topics Practice Section -->
+        <section id="topics-section" class="topics-section" hidden aria-labelledby="topics-heading">
+          <div class="section-heading topics-heading">
+            <div>
+              <span class="eyebrow">LUYỆN TRẮC NGHIỆM THEO CHỦ ĐỀ</span>
+              <h2 id="topics-heading">10 Chủ đề Mạng máy tính</h2>
+              <p class="section-subtitle">Chọn đúng hiện màu xanh kèm âm thanh &amp; giải thích. Chọn sai hiện màu đỏ, xem giải thích và tự động lưu vào mục câu hỏi thường sai.</p>
+            </div>
+            <button id="all-instant-mode" class="all-topics-btn" type="button">
+              Luyện toàn bộ <span id="instant-count">500</span> câu →
+            </button>
+          </div>
+          <div id="topics-grid" class="topics-grid"></div>
+        </section>
 
         <!-- Feedback Section -->
         <section id="feedback-panel" class="feedback-panel" aria-labelledby="feedback-heading">
@@ -253,7 +280,7 @@
             </span>
             <div>
               <b>Đổi ngân hàng câu hỏi (không bắt buộc)</b>
-              <p>questions.json được nạp tự động. Bạn cũng có thể chọn bộ câu hỏi JSON khác từ thiết bị.</p>
+              <p>Ngân hàng 10 chuyên đề (500 câu) được nạp tự động. Bạn cũng có thể chọn tệp JSON khác từ thiết bị.</p>
             </div>
           </div>
           <label class="file-button" for="json-file">Chọn tệp JSON</label>
@@ -265,7 +292,7 @@
             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          <span>Khách có thể luyện tập ngay không cần tài khoản · Toàn bộ quá trình làm bài chạy trực tiếp trên trình duyệt</span>
+          <span>Khách có thể luyện tập ngay không cần tài khoản · Câu hỏi hay sai và lịch sử đề thi được lưu tự động trên trình duyệt</span>
         </div>
       </div>
 
@@ -296,9 +323,9 @@
       <div class="progress-row">
         <div class="progress-info">
           <b id="question-position">Câu 1</b>
-          <span id="answered-count">Đã làm 0/500 câu</span>
+          <span id="answered-count">Đã làm 0/50 câu</span>
         </div>
-        <span id="exam-timer" class="exam-timer" hidden aria-live="polite">60:00</span>
+        <span id="exam-timer" class="exam-timer" hidden aria-live="polite">90:00</span>
         <div class="progress-track"><div id="progress-fill"></div></div>
       </div>
 
@@ -306,14 +333,18 @@
         <section class="question-panel">
           <div class="question-meta">
             <span id="topic-label" class="topic-pill">Chủ đề 1</span>
-            <span id="question-counter" class="question-counter">01 / 500</span>
+            <span id="question-counter" class="question-counter">01 / 50</span>
           </div>
           <h2 id="question-text"></h2>
           <div id="options" class="options"></div>
           <div id="explanation" class="explanation" hidden></div>
+          <div id="mistake-action-bar" class="mistake-action-bar" hidden>
+            <span id="mistake-saved-note" class="mistake-saved-note"></span>
+            <button id="remove-mistake-btn" class="remove-mistake-btn" type="button" hidden>✓ Đã nhớ — Gỡ khỏi câu hay sai</button>
+          </div>
           <div class="question-controls">
             <button id="prev-question" class="nav-button" type="button">← <span>Câu trước</span></button>
-            <span id="question-jump-label">1 trên 500</span>
+            <span id="question-jump-label">1 trên 50</span>
             <button id="next-question" class="nav-button" type="button">Câu tiếp <span>→</span></button>
           </div>
         </section>
@@ -350,6 +381,23 @@
         <button class="submit-button" value="submit">Nộp bài <span>→</span></button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="exam-history-dialog" class="exam-history-dialog">
+    <div class="feedback-dialog-header">
+      <div>
+        <span class="eyebrow">THEO DÕI KẾT QUẢ</span>
+        <h2>Lịch sử luyện đề thi</h2>
+        <p class="dialog-subtitle">Các bài Luyện đề thi cuối kì (80 câu · thang điểm 10) bạn đã hoàn thành.</p>
+      </div>
+      <button id="close-exam-history" class="dialog-close-btn" type="button" aria-label="Đóng">×</button>
+    </div>
+    <div id="exam-history-summary" class="exam-history-summary"></div>
+    <div id="exam-history-list" class="exam-history-list" aria-live="polite"></div>
+    <div class="exam-history-footer">
+      <button id="clear-exam-history" class="card-action-btn ghost" type="button" hidden>Xóa lịch sử</button>
+      <button id="start-exam-from-history" class="submit-button" type="button">Làm đề thi mới <span>→</span></button>
+    </div>
   </dialog>
 
   <dialog id="feedback-dialog" class="feedback-dialog">
