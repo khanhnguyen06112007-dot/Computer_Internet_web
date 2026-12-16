@@ -3,67 +3,386 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#f4f6fc">
   <title>Ôn thi Mạng máy tính</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+  </div>
+
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Trang chủ"><span class="brand-mark">M</span><span>Ôn thi <b>Mạng máy tính</b></span></a>
-    <div class="account-area"><span id="user-greeting" class="user-greeting" hidden></span><button id="logout" class="logout-button" hidden>Đăng xuất</button><span class="local-badge"><i></i> Luyện tập trên trình duyệt</span></div>
+    <a class="brand" href="#" id="brand-home" aria-label="Trang chủ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="3"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+          <path d="m8 10 2.5 2.5L16 7"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Ôn thi <b>Mạng máy tính</b></span>
+    </a>
+
+    <div class="account-area">
+      <button id="open-feedback-btn" class="topbar-feedback-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span>Góp ý</span>
+      </button>
+      <span id="user-greeting" class="user-greeting" hidden></span>
+      <button id="logout" class="logout-button" type="button" hidden>Đăng xuất</button>
+      <span class="local-badge"><i></i><span>Luyện tập trực tuyến</span></span>
+    </div>
   </header>
+
   <main id="app" class="shell">
+    <!-- Login View -->
     <section id="login" class="login-view">
       <form id="login-form" class="login-card">
-        <span class="login-symbol">M</span><span class="eyebrow">CHÀO MỪNG BẠN QUAY LẠI</span>
-        <h1>Đăng nhập</h1><p>Đăng nhập để bắt đầu luyện tập Mạng máy tính.</p>
-        <label for="username">Tên đăng nhập</label><input id="username" name="username" autocomplete="username" required>
-        <label for="password">Mật khẩu</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <div class="login-header">
+          <span class="login-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18M3 12h18"></path>
+            </svg>
+          </span>
+          <span class="eyebrow">CHÀO MỪNG BẠN QUAY LẠI</span>
+          <h1>Đăng nhập</h1>
+          <p>Đăng nhập hoặc vào nhanh với tư cách khách để bắt đầu luyện tập Mạng máy tính.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="username">Tên đăng nhập</label>
+          <input id="username" name="username" autocomplete="username" placeholder="Nhập tên đăng nhập" required>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Mật khẩu</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+            <button type="button" id="toggle-password" class="toggle-password" aria-label="Hiện mật khẩu" title="Hiện/ẩn mật khẩu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
         <div id="login-error" class="login-error" role="alert" hidden></div>
         <button class="login-button" type="submit">Đăng nhập <span>→</span></button>
+
         <div class="login-divider"><span>HOẶC</span></div>
-        <button id="guest-login" class="guest-button" type="button"><span class="guest-avatar">☺</span><span><b>Tham gia với tư cách khách</b><small>Vào luyện tập ngay, không cần tài khoản</small></span><span class="guest-arrow">→</span></button>
+
+        <button id="guest-login" class="guest-button" type="button">
+          <span class="guest-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span>
+            <b>Tham gia với tư cách khách</b>
+            <small>Vào luyện tập ngay, không cần tài khoản</small>
+          </span>
+          <span class="guest-arrow">→</span>
+        </button>
       </form>
     </section>
+
+    <!-- Home View -->
     <section id="home" class="home-view" hidden>
       <div class="hero">
-        <div class="hero-copy"><span class="eyebrow">GÓC HỌC TẬP CỦA BẠN</span>
+        <div class="hero-copy">
+          <span class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            GÓC HỌC TẬP CỦA BẠN
+          </span>
           <h1>Học vững kiến thức.<br><span>Tự tin vào phòng thi.</span></h1>
-          <p>Luyện tập theo nhịp độ của bạn với ngân hàng câu hỏi Mạng máy tính. Kết quả được chấm ngay sau khi nộp bài.</p>
+          <p>Luyện tập theo nhịp độ của bạn với ngân hàng câu hỏi Mạng máy tính. Chấm điểm tức thì và xem giải thích chi tiết từng câu.</p>
+          <div class="hero-highlights">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              Đáp án &amp; giải thích rõ ràng
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              Đếm ngược 60 phút chuẩn thi thử
+            </span>
+          </div>
         </div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span>✦</span><strong>Hôm nay<br>là ngày tốt<br>để học.</strong><small>TIẾN TỪNG CÂU MỘT</small></div><div class="bubble bubble-a">✓</div><div class="bubble bubble-b">?</div></div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card">
+            <span class="art-spark">✦</span>
+            <strong>Hôm nay<br>là ngày tốt<br>để học.</strong>
+            <small>TIẾN TỪNG CÂU MỘT</small>
+          </div>
+          <div class="bubble bubble-a">✓</div>
+          <div class="bubble bubble-b">?</div>
+        </div>
       </div>
+
       <div class="content-section">
-        <div class="section-heading"><div><span class="eyebrow">CHỌN CÁCH HỌC</span><h2>Bắt đầu luyện tập</h2></div><span id="bank-count" class="bank-count">Đang tải ngân hàng câu hỏi…</span></div>
-        <div id="error" class="error" role="alert" hidden></div>
-        <div id="mode-cards" class="mode-grid" hidden>
-          <button class="mode-card" id="full-mode"><span class="mode-icon violet">▤</span><span class="mode-tag">HỌC THEO CHỦ ĐỀ</span><strong>Ôn tập toàn bộ</strong><span class="mode-description">Đi qua toàn bộ ngân hàng để củng cố kiến thức từng phần.</span><span class="mode-bottom"><b><span id="full-count">500</span> câu hỏi</b><span class="arrow">→</span></span></button>
-          <button class="mode-card" id="exam-mode"><span class="mode-icon orange">◷</span><span class="mode-tag">MÔ PHỎNG PHÒNG THI</span><strong>Thi thử ngẫu nhiên</strong><span class="mode-description">Một đề thi mới gồm 70 câu được chọn ngẫu nhiên.</span><span class="mode-bottom"><b>70 câu hỏi</b><span class="arrow">→</span></span></button>
-          <button class="mode-card" id="instant-mode"><span class="mode-icon green">✓</span><span class="mode-tag">PHẢN HỒI NGAY LẬP TỨC</span><strong id="instant-title">Luyện tập 500 câu</strong><span class="mode-description">Xem đáp án và lời giải ngay sau khi chọn. Mỗi câu chỉ trả lời một lần.</span><span class="mode-bottom"><b><span id="instant-count">500</span> câu · có giải thích</b><span class="arrow">→</span></span></button>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CHỌN CÁCH HỌC</span>
+            <h2>Bắt đầu luyện tập</h2>
+          </div>
+          <span id="bank-count" class="bank-count">Đang tải ngân hàng câu hỏi…</span>
         </div>
-        <section id="ranking-panel" class="ranking-panel" hidden>
-          <div class="ranking-heading"><div><span class="eyebrow">ĐƯỜNG ĐUA KIẾN THỨC</span><h2>Bảng xếp hạng</h2><p>Tích lũy điểm qua mỗi đề thi thử 70 câu · Nhấn tên tài khoản để xem lịch sử.</p></div><button id="refresh-ranking" class="refresh-ranking" type="button" aria-label="Tải lại bảng xếp hạng">↻</button></div>
-          <div id="my-rank-card" class="my-rank-card"></div>
-          <div id="ranking-content" class="ranking-content" aria-live="polite"></div>
-          <div class="ranking-footnote">Mỗi câu đúng trong đề thi thử = 1 điểm · Mỗi 50 điểm lên một bậc</div>
+
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <div id="mode-cards" class="mode-grid" hidden>
+          <button class="mode-card mode-violet" id="full-mode" type="button">
+            <span class="mode-icon violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                <path d="M8 7h8M8 11h6"></path>
+              </svg>
+            </span>
+            <span class="mode-tag">HỌC THEO CHỦ ĐỀ</span>
+            <strong>Ôn tập toàn bộ</strong>
+            <span class="mode-description">Đi qua toàn bộ ngân hàng để củng cố kiến thức từng phần và xem lại đáp án sau khi nộp.</span>
+            <span class="mode-bottom"><b><span id="full-count">500</span> câu hỏi</b><span class="arrow">→</span></span>
+          </button>
+
+          <button class="mode-card mode-orange" id="exam-mode" type="button">
+            <span class="mode-icon orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"></path>
+              </svg>
+            </span>
+            <span class="mode-tag">MÔ PHỎNG PHÒNG THI</span>
+            <strong>Thi thử ngẫu nhiên</strong>
+            <span class="mode-description">Đề thi mới gồm 70 câu được chọn ngẫu nhiên với đồng hồ đếm ngược 60 phút.</span>
+            <span class="mode-bottom"><b>70 câu · 60 phút</b><span class="arrow">→</span></span>
+          </button>
+
+          <button class="mode-card mode-green" id="instant-mode" type="button">
+            <span class="mode-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <path d="m9 11 3 3L22 4"></path>
+              </svg>
+            </span>
+            <span class="mode-tag">PHẢN HỒI NGAY LẬP TỨC</span>
+            <strong id="instant-title">Luyện tập 500 câu</strong>
+            <span class="mode-description">Xem đáp án đúng và lời giải thích ngay sau khi chọn. Mỗi câu chỉ chọn một lần.</span>
+            <span class="mode-bottom"><b><span id="instant-count">500</span> câu · có giải thích</b><span class="arrow">→</span></span>
+          </button>
+        </div>
+
+        <!-- Feedback Section -->
+        <section id="feedback-panel" class="feedback-panel" aria-labelledby="feedback-heading">
+          <div class="feedback-info">
+            <span class="eyebrow">GÓP Ý &amp; BÁO LỖI</span>
+            <h2 id="feedback-heading">Gửi góp ý qua Email</h2>
+            <p>Phát hiện câu hỏi sai đáp án, thiếu giải thích hoặc có ý tưởng cải thiện web? Hãy gửi góp ý trực tiếp cho mình để hoàn thiện ngân hàng đề tốt hơn nhé.</p>
+            <div class="feedback-email-box">
+              <span class="feedback-email-label">Email nhận góp ý</span>
+              <div class="feedback-email-row">
+                <a class="feedback-email-link" href="mailto:khanhnguyen06112007@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>khanhnguyen06112007@gmail.com</span>
+                </a>
+                <button id="copy-email-btn" class="copy-pill-btn" type="button">Sao chép</button>
+              </div>
+            </div>
+          </div>
+
+          <form id="feedback-form" class="feedback-form">
+            <div class="feedback-form-row">
+              <div class="field-group">
+                <label for="feedback-type">Chủ đề góp ý</label>
+                <select id="feedback-type" name="type">
+                  <option value="Báo lỗi câu hỏi / đáp án">Báo lỗi câu hỏi / đáp án</option>
+                  <option value="Góp ý giao diện &amp; tính năng">Góp ý giao diện &amp; tính năng</option>
+                  <option value="Đóng góp thêm câu hỏi">Đóng góp thêm câu hỏi</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="feedback-sender">Tên của bạn (không bắt buộc)</label>
+                <input id="feedback-sender" name="sender" type="text" placeholder="Ví dụ: Minh Anh">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="feedback-message">Nội dung góp ý</label>
+              <textarea id="feedback-message" name="message" rows="3" placeholder="Nhập nội dung góp ý (ví dụ: Câu số..., lỗi hiển thị, hoặc đề xuất tính năng mới)..." required></textarea>
+            </div>
+
+            <div class="feedback-actions">
+              <button id="send-gmail-btn" class="feedback-primary-btn" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"></path>
+                </svg>
+                Gửi qua Gmail
+              </button>
+              <button id="send-mailto-btn" class="feedback-secondary-btn" type="button">Mở ứng dụng Mail</button>
+              <button id="copy-feedback-btn" class="feedback-ghost-btn" type="button">Sao chép nội dung</button>
+            </div>
+            <p id="feedback-status" class="feedback-status" role="status" aria-live="polite" hidden></p>
+          </form>
         </section>
-        <div id="guest-rank-note" class="guest-rank-note" hidden><span class="guest-rank-icon">♙</span><span><b>Đang tham gia với tư cách khách</b><small>Điểm và thứ hạng chỉ được lưu cho tài khoản đã đăng nhập.</small></span></div>
-        <div id="load-area" class="load-area"><div class="load-message"><span class="load-icon">↥</span><div><b>Đổi ngân hàng câu hỏi (không bắt buộc)</b><p>questions.json được nạp tự động. Bạn cũng có thể chọn bộ câu hỏi khác từ thiết bị.</p></div></div><label class="file-button" for="json-file">Chọn tệp JSON</label><input id="json-file" type="file" accept=".json,application/json" hidden></div>
-        <div class="privacy-note"><span>🔒</span> Khách có thể luyện tập không cần tài khoản · Điểm tài khoản được lưu để cập nhật bảng xếp hạng</div>
+
+        <!-- Custom JSON Bank Loader -->
+        <div id="load-area" class="load-area">
+          <div class="load-message">
+            <span class="load-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </span>
+            <div>
+              <b>Đổi ngân hàng câu hỏi (không bắt buộc)</b>
+              <p>questions.json được nạp tự động. Bạn cũng có thể chọn bộ câu hỏi JSON khác từ thiết bị.</p>
+            </div>
+          </div>
+          <label class="file-button" for="json-file">Chọn tệp JSON</label>
+          <input id="json-file" type="file" accept=".json,application/json" hidden>
+        </div>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Khách có thể luyện tập ngay không cần tài khoản · Toàn bộ quá trình làm bài chạy trực tiếp trên trình duyệt</span>
+        </div>
       </div>
-      <footer>HỌC TẬP TẬP TRUNG <span>·</span> TIẾN BỘ MỖI NGÀY</footer>
+
+      <footer>HỌC TẬP TẬP TRUNG <span>·</span> TIẾN BỘ MỖI NGÀY <span>·</span> <a href="mailto:khanhnguyen06112007@gmail.com">GÓP Ý QUA EMAIL</a></footer>
     </section>
+
+    <!-- Quiz View -->
     <section id="quiz" class="quiz-view" hidden>
-      <div class="quiz-head"><button class="text-button" id="back-home">← <span>Trang chủ</span></button><div class="quiz-title"><span class="eyebrow" id="quiz-kind">ÔN TẬP</span><h1 id="quiz-topic">Ngân hàng câu hỏi</h1></div><div class="quiz-actions"><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">♫ Âm thanh bật</button><button id="submit-top" class="submit-button">Nộp bài <span>→</span></button></div></div>
-      <div class="progress-row"><div class="progress-info"><b id="question-position">Câu 1</b><span id="answered-count">Đã làm 0/500 câu</span></div><span id="exam-timer" class="exam-timer" hidden aria-live="polite">60:00</span><div class="progress-track"><div id="progress-fill"></div></div></div>
-      <div class="quiz-layout"><section class="question-panel"><div class="question-meta"><span id="topic-label" class="topic-pill">Chủ đề 1</span><span id="question-counter">01 / 500</span></div><h2 id="question-text"></h2><div id="options" class="options"></div><div id="explanation" class="explanation" hidden></div><div class="question-controls"><button id="prev-question" class="nav-button">← <span>Câu trước</span></button><span id="question-jump-label">1 trên 500</span><button id="next-question" class="nav-button">Câu tiếp <span>→</span></button></div></section>
-        <aside class="navigator"><div class="navigator-header"><div><h3>Danh sách câu</h3><p id="navigator-summary">0 đã làm</p></div><button id="navigator-toggle" aria-label="Thu gọn danh sách">−</button></div><div id="navigator-grid" class="navigator-grid"></div><div class="legend"><span><i class="legend-current"></i> Đang xem</span><span><i class="legend-answered"></i> Đã chọn</span><span><i class="legend-empty"></i> Chưa làm</span></div></aside>
+      <div class="quiz-head">
+        <button class="text-button" id="back-home" type="button">← <span>Trang chủ</span></button>
+        <div class="quiz-title">
+          <span class="eyebrow" id="quiz-kind">ÔN TẬP</span>
+          <h1 id="quiz-topic">Ngân hàng câu hỏi</h1>
+        </div>
+        <div class="quiz-actions">
+          <button id="report-question-btn" class="icon-pill-button" type="button" title="Báo lỗi hoặc góp ý về câu hỏi này">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Góp ý câu này</span>
+          </button>
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">♫ Âm thanh bật</button>
+          <button id="submit-top" class="submit-button" type="button">Nộp bài <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-info">
+          <b id="question-position">Câu 1</b>
+          <span id="answered-count">Đã làm 0/500 câu</span>
+        </div>
+        <span id="exam-timer" class="exam-timer" hidden aria-live="polite">60:00</span>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+      </div>
+
+      <div class="quiz-layout">
+        <section class="question-panel">
+          <div class="question-meta">
+            <span id="topic-label" class="topic-pill">Chủ đề 1</span>
+            <span id="question-counter" class="question-counter">01 / 500</span>
+          </div>
+          <h2 id="question-text"></h2>
+          <div id="options" class="options"></div>
+          <div id="explanation" class="explanation" hidden></div>
+          <div class="question-controls">
+            <button id="prev-question" class="nav-button" type="button">← <span>Câu trước</span></button>
+            <span id="question-jump-label">1 trên 500</span>
+            <button id="next-question" class="nav-button" type="button">Câu tiếp <span>→</span></button>
+          </div>
+        </section>
+
+        <aside class="navigator">
+          <div class="navigator-header">
+            <div>
+              <h3>Danh sách câu</h3>
+              <p id="navigator-summary">0 đã làm</p>
+            </div>
+            <button id="navigator-toggle" type="button" aria-label="Thu gọn danh sách">−</button>
+          </div>
+          <div id="navigator-grid" class="navigator-grid"></div>
+          <div class="legend">
+            <span><i class="legend-current"></i> Đang xem</span>
+            <span><i class="legend-answered"></i> Đã chọn</span>
+            <span><i class="legend-empty"></i> Chưa làm</span>
+          </div>
+        </aside>
       </div>
     </section>
+
+    <!-- Results View -->
     <section id="results" class="results-view" hidden></section>
   </main>
-  <dialog id="confirm-dialog"><form method="dialog"><span class="dialog-icon">?</span><h2 id="dialog-title">Nộp bài?</h2><p id="dialog-message"></p><div class="dialog-actions"><button class="dialog-cancel" value="cancel">Tiếp tục làm</button><button class="submit-button" value="submit">Nộp bài <span>→</span></button></div></form></dialog>
-  <dialog id="history-dialog" class="history-dialog"><div class="history-header"><div><span class="eyebrow">HỒ SƠ LUYỆN THI</span><h2 id="history-title">Lịch sử làm bài</h2><p id="history-subtitle"></p></div><button id="close-history" class="history-close" type="button" aria-label="Đóng">×</button></div><div id="history-summary" class="history-summary"></div><div id="history-list" class="history-list" aria-live="polite"></div></dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <span class="dialog-icon">?</span>
+      <h2 id="dialog-title">Nộp bài?</h2>
+      <p id="dialog-message"></p>
+      <div class="dialog-actions">
+        <button class="dialog-cancel" value="cancel">Tiếp tục làm</button>
+        <button class="submit-button" value="submit">Nộp bài <span>→</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="feedback-dialog" class="feedback-dialog">
+    <div class="feedback-dialog-header">
+      <div>
+        <span class="eyebrow">GỬI EMAIL GÓP Ý</span>
+        <h2>Góp ý đến khanhnguyen06112007@gmail.com</h2>
+      </div>
+      <button id="close-feedback-dialog" class="dialog-close-btn" type="button" aria-label="Đóng">×</button>
+    </div>
+    <form id="modal-feedback-form" class="feedback-form">
+      <div class="field-group">
+        <label for="modal-feedback-type">Chủ đề</label>
+        <select id="modal-feedback-type" name="type">
+          <option value="Báo lỗi câu hỏi / đáp án">Báo lỗi câu hỏi / đáp án</option>
+          <option value="Góp ý giao diện &amp; tính năng">Góp ý giao diện &amp; tính năng</option>
+          <option value="Đóng góp thêm câu hỏi">Đóng góp thêm câu hỏi</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="modal-feedback-message">Nội dung góp ý</label>
+        <textarea id="modal-feedback-message" name="message" rows="5" placeholder="Mô tả chi tiết góp ý hoặc lỗi bạn gặp phải..." required></textarea>
+      </div>
+      <div class="feedback-actions">
+        <button id="modal-send-gmail" class="feedback-primary-btn" type="submit">Gửi qua Gmail</button>
+        <button id="modal-send-mailto" class="feedback-secondary-btn" type="button">Mở ứng dụng Mail</button>
+        <button id="modal-copy-feedback" class="feedback-ghost-btn" type="button">Sao chép</button>
+      </div>
+      <p id="modal-feedback-status" class="feedback-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </dialog>
+
   <script src="bank-data.js"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js"></script>
